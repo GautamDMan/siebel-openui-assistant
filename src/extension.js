@@ -5,6 +5,7 @@ const G = require('./graph');
 const M = require('./model');
 const { lint } = require('./lint');
 const ui = require('./features');
+const diagnostics = require('./diagnostics');
 
 let graph, root, proposal;
 const cfg = () => vscode.workspace.getConfiguration('siebel');
@@ -107,6 +108,7 @@ const past = turns => turns.slice(-6).map(t => t.prompt !== undefined
   : { role: 'assistant', content: t.response.map(p => p.value?.value || '').join('').slice(0, 2000) });
 
 function activate(ctx) {
+  diagnostics.activate(ctx);
   const channel = vscode.window.createOutputChannel('Siebel Assistant');
   const watcher = vscode.workspace.createFileSystemWatcher('**/{*.js,manifest.csv}');
   const reset = () => { graph = undefined; };
