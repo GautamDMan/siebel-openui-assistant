@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.2
+- Brighter sunrise-orange owl mascot
+
 ## 0.7.1
 - Publisher set to GautamDMan. Uninstall `local.siebel-openui-assistant` before installing this version.
 
