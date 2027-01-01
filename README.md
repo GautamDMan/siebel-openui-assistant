@@ -8,14 +8,14 @@ VS Code extension for Siebel Open UI Presentation Models and Physical Renderers,
 - Model picker for Foundry Local
 
 ## Requirements
-- VS Code 1.95 or later
+- VS Code 1.101 or later
 - Node.js 20 or later (to build)
 - Foundry Local with a downloaded model
 
 ## Build
     npm install
     npm run build      # syntax check, tests, .vsix package
-    code --install-extension siebel-openui-assistant-0.2.0.vsix
+    code --install-extension siebel-openui-assistant-0.3.0.vsix
 
 For development, open the folder in VS Code and press F5.
 
@@ -32,7 +32,7 @@ For development, open the folder in VS Code and press F5.
 | `siebel.maxContextChars` | Source code sent to the model |
 
 ## ESLint
-Put your ESLint config and `package.json` in your PM/PR folder and install ESLint there (`npm install`). Findings for the current file are sent to the model. Use ESLint 9 for `eslint.config.js`, or ESLint 8 for `.eslintrc*`.
+The latest ESLint is bundled. Put your `eslint.config.js` in the PM/PR folder. If that folder has its own ESLint, it is used instead. Install any plugins or packages your config imports in that folder. `.eslintrc*` files need ESLint 8 installed there (`npm install -D eslint@8`).
 
 ## Custom skills
 Override `base`, `review`, `explain`, `impact` or `create` with `.siebel/skills/<name>.md` in your PM/PR folder.

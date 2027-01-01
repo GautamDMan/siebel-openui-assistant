@@ -1,10 +1,10 @@
-// Uses the ESLint and config installed in the PM/PR folder, so team rules apply unchanged
+// Prefers the folder's own ESLint, otherwise the bundled one. The folder's config applies either way
 async function lint(root, file) {
   let ESLint;
   try {
     ({ ESLint } = require(require.resolve('eslint', { paths: [root] })));
   } catch {
-    return 'ESLint not run: it is not installed in this folder.';
+    ({ ESLint } = require('eslint')); // bundled copy
   }
   try {
     const results = await new ESLint({ cwd: root }).lintFiles([file]);
