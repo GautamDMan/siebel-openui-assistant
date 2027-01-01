@@ -100,11 +100,15 @@ function activate(ctx) {
   });
   ctx.subscriptions.push(channel);
   if (vscode.chat?.createChatParticipant)
-    ctx.subscriptions.push(vscode.chat.createChatParticipant('siebel.assistant',
+  {
+    const participant = vscode.chat.createChatParticipant('siebel.assistant',
       async (req, _c, stream, token) => {
         try { await answer(ctx, req.command, req.prompt, t => stream.markdown(t), token); }
         catch (e) { stream.markdown(`Error: ${e.message}`); }
-      }));
+      });
+    participant.iconPath = vscode.Uri.joinPath(ctx.extensionUri, 'media', 'icon.png');
+    ctx.subscriptions.push(participant);
+  }
 }
 
 module.exports = { activate };
