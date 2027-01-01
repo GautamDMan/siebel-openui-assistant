@@ -15,7 +15,7 @@ VS Code extension for Siebel Open UI Presentation Models and Physical Renderers,
 ## Build
     npm install
     npm run build      # syntax check, tests, .vsix package
-    code --install-extension siebel-openui-assistant-0.1.0.vsix
+    code --install-extension siebel-openui-assistant-0.2.0.vsix
 
 For development, open the folder in VS Code and press F5.
 
@@ -30,6 +30,9 @@ For development, open the folder in VS Code and press F5.
 | `siebel.endpoint` | Server URL; empty means auto-detect |
 | `siebel.model` | Model ID |
 | `siebel.maxContextChars` | Source code sent to the model |
+
+## ESLint
+Put your ESLint config and `package.json` in your PM/PR folder and install ESLint there (`npm install`). Findings for the current file are sent to the model. Use ESLint 9 for `eslint.config.js`, or ESLint 8 for `.eslintrc*`.
 
 ## Custom skills
 Override `base`, `review`, `explain`, `impact` or `create` with `.siebel/skills/<name>.md` in your PM/PR folder.

@@ -1,7 +1,7 @@
 {
   "name": "siebel-openui-assistant",
   "displayName": "Siebel Open UI PM/PR Assistant",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "publisher": "local",
   "engines": {
     "vscode": "^1.95.0"
@@ -75,7 +75,7 @@
   },
   "license": "MIT",
   "scripts": {
-    "check": "node --check src/extension.js && node --check src/graph.js && node --check src/model.js",
+    "check": "node --check src/extension.js && node --check src/graph.js && node --check src/model.js && node --check src/lint.js",
     "test": "node --test",
     "package": "vsce package --allow-missing-repository",
     "build": "npm run check && npm test && npm run package"

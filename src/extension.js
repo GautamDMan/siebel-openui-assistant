@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const G = require('./graph');
 const M = require('./model');
+const { lint } = require('./lint');
 
 let graph, root;
 const cfg = () => vscode.workspace.getConfiguration('siebel');
@@ -42,7 +43,7 @@ function context(question) {
     out += `\n--- ${f}${part.length < code.length ? ' (TRUNCATED)' : ''} ---\n${part}\n`;
     used.push(f);
   }
-  return { out, used };
+  return { out, used, current };
 }
 
 async function pickModel() {
@@ -58,7 +59,13 @@ async function answer(ctx, name, question, write, token) {
   const base = await M.endpoint(cfg().get('endpoint'));
   const model = cfg().get('model') || await pickModel();
   if (!model) return;
-  const { out, used } = context(question);
+  let { out, used, current } = context(question);
+  // loading ESLint executes code from the folder, so require a trusted workspace
+  if (current && vscode.workspace.isTrusted) {
+    const findings = await lint(root, current);
+    out = `${findings}\n\n${out}`;
+    write(`_${findings.split('\n')[0]}_\n\n`);
+  }
   write(`_${model} · context: ${used.join(', ') || 'file list only'}_\n\n`);
   const abort = new AbortController();
   token?.onCancellationRequested(() => abort.abort());
