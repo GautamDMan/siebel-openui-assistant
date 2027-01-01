@@ -1,0 +1,86 @@
+{
+  "name": "siebel-openui-assistant",
+  "displayName": "Siebel Open UI PM/PR Assistant",
+  "version": "0.1.0",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "siebel.openFolder",
+        "title": "Siebel: Open PM/PR Folder"
+      },
+      {
+        "command": "siebel.buildGraph",
+        "title": "Siebel: Rebuild Code Graph"
+      },
+      {
+        "command": "siebel.selectModel",
+        "title": "Siebel: Select Local Model"
+      },
+      {
+        "command": "siebel.ask",
+        "title": "Siebel: Ask About Current File"
+      }
+    ],
+    "chatParticipants": [
+      {
+        "id": "siebel.assistant",
+        "name": "siebel",
+        "description": "Siebel Open UI PM/PR help",
+        "commands": [
+          {
+            "name": "review",
+            "description": "Review a PM/PR"
+          },
+          {
+            "name": "explain",
+            "description": "Explain a PM/PR"
+          },
+          {
+            "name": "impact",
+            "description": "What breaks if this changes"
+          },
+          {
+            "name": "create",
+            "description": "Write a new PM/PR"
+          }
+        ]
+      }
+    ],
+    "configuration": {
+      "title": "Siebel Open UI",
+      "properties": {
+        "siebel.endpoint": {
+          "type": "string",
+          "default": "",
+          "description": "Foundry Local URL, e.g. http://127.0.0.1:39839. Empty = auto-detect."
+        },
+        "siebel.model": {
+          "type": "string",
+          "default": ""
+        },
+        "siebel.maxContextChars": {
+          "type": "number",
+          "default": 24000
+        }
+      }
+    }
+  },
+  "license": "MIT",
+  "scripts": {
+    "check": "node --check src/extension.js && node --check src/graph.js && node --check src/model.js",
+    "test": "node --test",
+    "package": "vsce package --allow-missing-repository",
+    "build": "npm run check && npm test && npm run package"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.0.0"
+  }
+}

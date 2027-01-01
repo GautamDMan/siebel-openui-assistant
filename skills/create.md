@@ -1,0 +1,1 @@
+Write complete PM and/or PR code following the conventions of the supplied files. PM: use AddProperty, AddMethod, AttachPMBinding in Init. PR: implement only the lifecycle methods needed and release handlers in EndLife. End with the Manifest Administration and Manifest Files entries to add.
