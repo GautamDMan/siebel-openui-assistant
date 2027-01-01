@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.0
+- Outline context mode to reduce tokens, with estimated size shown in chat
+
 ## 0.7.2
 - Brighter sunrise-orange owl mascot
 

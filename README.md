@@ -15,7 +15,7 @@ VS Code extension for Siebel Open UI Presentation Models and Physical Renderers,
 ## Build
     npm install
     npm run build      # syntax check, tests, .vsix package
-    code --install-extension siebel-openui-assistant-0.7.2.vsix
+    code --install-extension siebel-openui-assistant-0.8.0.vsix
 
 For development, open the folder in VS Code and press F5.
 
@@ -40,6 +40,9 @@ For development, open the folder in VS Code and press F5.
 PM and PR files (`*PM.js`, `*PR.js`) are underlined in the editor and listed in Problems. No other extension or install is needed: ESLint, SonarJS, jQuery, RequireJS and Siebel rules are built in. A working ESLint config in your folder takes priority.
 
 Bundled `eslint-plugin-sonarjs` is licensed LGPL-3.0-only.
+
+## Token use
+`siebel.contextMode` is `outline` by default: the current file is sent in full and linked files are summarised. Use `full` for deeper cross-file reviews.
 
 ## Custom skills
 Override `base`, `review`, `explain`, `impact` or `create` with `.siebel/skills/<name>.md` in your PM/PR folder.

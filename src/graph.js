@@ -14,6 +14,7 @@ function parse(code) {
     extends: all(src, /Extend\(\s*\w+\s*,\s*SiebelAppFacade\.(\w+)/g),
     refs: all(src, /SiebelAppFacade\.(\w+)/g),
     deps,
+    props: all(src, /AddProperty\(\s*["']([^"']+)/g),
     methods: all(src, /\.prototype\.(\w+)\s*=/g),
     fields: all(src, /(?:Get|Set)FieldValue\(\s*["']([^"']+)/g),
     invokes: all(src, /["']InvokeMethod["']\s*,\s*["']([^"']+)/g)

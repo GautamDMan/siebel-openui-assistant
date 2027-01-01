@@ -5,6 +5,7 @@ const G = require('./graph');
 const M = require('./model');
 const { lint } = require('./lint');
 const ui = require('./features');
+const { build: buildContext } = require('./context');
 const diagnostics = require('./diagnostics');
 
 let graph, root, proposal;
@@ -34,29 +35,18 @@ function skill(ctx, name) {
   return fs.readFileSync(fs.existsSync(local) ? local : ctx.asAbsolutePath(`skills/${name}.md`), 'utf8');
 }
 
-function context(question) {
+function context(question, command) {
   const active = vscode.window.activeTextEditor?.document.uri.fsPath;
   let current = active && path.relative(root, active).replace(/\\/g, '/');
   if (!graph.nodes[current])
     current = Object.keys(graph.nodes).find(f =>
       question.toLowerCase().includes(path.basename(f, '.js').toLowerCase()));
-  let left = cfg().get('maxContextChars');
-  if (!current) return { out: Object.keys(graph.nodes).join('\n').slice(0, left), used: [] };
-  let out = `Current file: ${current}\nUsed by: ${G.dependents(graph, current).join(', ') || 'none found'}\n` +
-    graph.edges.filter(e => e.from === current || e.to === current)
-      .map(e => `${e.from} -${e.type}-> ${e.to}`).join('\n');
-  const used = [];
-  let complete = false;
-  for (const f of [current, ...G.related(graph, current)]) {
-    if (left <= 0) break;
-    const code = source(f);
-    const part = code.slice(0, left);
-    left -= part.length;
-    if (f === current) complete = part.length === code.length;
-    out += `\n--- ${f}${part.length < code.length ? ' (TRUNCATED)' : ''} ---\n${part}\n`;
-    used.push(f);
-  }
-  return { out, used, current, complete };
+  const limit = cfg().get('maxContextChars');
+  if (!current) return { out: Object.keys(graph.nodes).join('\n').slice(0, limit), used: [] };
+  return buildContext({
+    graph, current, command, limit, read: source, mode: cfg().get('contextMode'),
+    related: G.related(graph, current), dependents: G.dependents(graph, current)
+  });
 }
 
 async function getBase() {
@@ -81,13 +71,14 @@ async function answer(ctx, name, question, write, token, history = []) {
   const base = await getBase();
   const model = cfg().get('model') || await pickModel();
   if (!model) return;
-  let { out, used, current, complete } = context(question);
+  let { out, used, current, complete } = context(question, name);
   if (current && vscode.workspace.isTrusted) {
     const findings = await lint(root, current, source(current));
     out = `${findings}\n\n${out}`;
     write(`_${findings.split('\n')[0]}_\n\n`);
   }
-  write(`_${model} · context: ${used.join(', ') || 'file list only'}_\n\n`);
+  const size = out.length + history.reduce((n, m) => n + m.content.length, 0);
+  write(`_${model} · context: ${used.join(', ') || 'file list only'} · about ${Math.round(size / 4)} tokens plus instructions_\n\n`);
   const abort = new AbortController();
   token?.onCancellationRequested(() => abort.abort());
   let reply = '';
