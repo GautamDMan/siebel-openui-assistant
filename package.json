@@ -1,7 +1,7 @@
 {
   "name": "siebel-openui-assistant",
   "displayName": "Siebel Open UI PM/PR Assistant",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "publisher": "local",
   "engines": {
     "vscode": "^1.101.0"
@@ -87,7 +87,7 @@
   },
   "license": "MIT",
   "scripts": {
-    "check": "node --check src/extension.js && node --check src/graph.js && node --check src/model.js && node --check src/lint.js && node --check src/features.js && node --check src/templates.js",
+    "check": "node --check src/extension.js && node --check src/graph.js && node --check src/model.js && node --check src/lint.js && node --check src/features.js && node --check src/templates.js && node --check src/lint.js && node --check src/eslint-default.config.js",
     "test": "node --test",
     "package": "vsce package --allow-missing-repository",
     "build": "npm run check && npm test && npm run package"
@@ -96,7 +96,11 @@
     "@vscode/vsce": "^3.0.0"
   },
   "dependencies": {
-    "eslint": "^10.17.0"
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-no-jquery": "^6.0.2",
+    "eslint-plugin-sonarjs": "^4.2.3",
+    "globals": "^17.7.0"
   },
   "icon": "media/icon.png"
 }

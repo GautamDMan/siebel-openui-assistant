@@ -81,8 +81,11 @@ async function answer(ctx, name, question, write, token, history = []) {
   const model = cfg().get('model') || await pickModel();
   if (!model) return;
   let { out, used, current, complete } = context(question);
-  if (current && vscode.workspace.isTrusted)
-    out = `${await lint(root, current, source(current))}\n\n${out}`;
+  if (current && vscode.workspace.isTrusted) {
+    const findings = await lint(root, current, source(current));
+    out = `${findings}\n\n${out}`;
+    write(`_${findings.split('\n')[0]}_\n\n`);
+  }
   write(`_${model} · context: ${used.join(', ') || 'file list only'}_\n\n`);
   const abort = new AbortController();
   token?.onCancellationRequested(() => abort.abort());
