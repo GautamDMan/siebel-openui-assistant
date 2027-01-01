@@ -15,7 +15,7 @@ VS Code extension for Siebel Open UI Presentation Models and Physical Renderers,
 ## Build
     npm install
     npm run build      # syntax check, tests, .vsix package
-    code --install-extension siebel-openui-assistant-0.7.0.vsix
+    code --install-extension siebel-openui-assistant-0.7.1.vsix
 
 For development, open the folder in VS Code and press F5.
 

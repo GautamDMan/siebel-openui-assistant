@@ -1,8 +1,8 @@
 {
   "name": "siebel-openui-assistant",
   "displayName": "Siebel Open UI PM/PR Assistant",
-  "version": "0.7.0",
-  "publisher": "local",
+  "version": "0.7.1",
+  "publisher": "GautamDMan",
   "engines": {
     "vscode": "^1.101.0"
   },
