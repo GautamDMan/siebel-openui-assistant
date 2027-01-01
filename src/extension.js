@@ -100,6 +100,7 @@ const past = turns => turns.slice(-6).map(t => t.prompt !== undefined
 
 function activate(ctx) {
   diagnostics.activate(ctx);
+  require('./panel').register(ctx, answer);
   const channel = vscode.window.createOutputChannel('Siebel Assistant');
   const watcher = vscode.workspace.createFileSystemWatcher('**/{*.js,manifest.csv}');
   const reset = () => { graph = undefined; };

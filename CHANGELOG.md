@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.0
+- Sidebar chat panel with Stop button, and right-click Review, Explain and Fix
+
 ## 0.8.0
 - Outline context mode to reduce tokens, with estimated size shown in chat
 
