@@ -15,7 +15,7 @@ VS Code extension for Siebel Open UI Presentation Models and Physical Renderers,
 ## Build
     npm install
     npm run build      # syntax check, tests, .vsix package
-    code --install-extension siebel-openui-assistant-0.4.0.vsix
+    code --install-extension siebel-openui-assistant-0.5.0.vsix
 
 For development, open the folder in VS Code and press F5.
 
@@ -23,6 +23,11 @@ For development, open the folder in VS Code and press F5.
 1. Start Foundry Local.
 2. Run **Siebel: Open PM/PR Folder**, then **Siebel: Select Local Model**.
 3. Open a PM or PR and use `@siebel /review` in Chat, or **Siebel: Ask About Current File**.
+
+## More
+- `@siebel /fix`, then **Review and apply fix** shows a diff first (only when the whole file fits in context)
+- **Siebel: Show Code Graph** and **Siebel: New PM/PR**
+- Optional `.siebel/manifest.csv`: `ObjectName,NamePM,NamePR`
 
 ## Settings
 | Setting | Purpose |

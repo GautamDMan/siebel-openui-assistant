@@ -3,3 +3,7 @@ node_modules/
 .siebel/
 .env
 *.patch
+*.log
+.env.*
+.DS_Store
+Thumbs.db

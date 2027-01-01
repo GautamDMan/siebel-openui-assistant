@@ -39,9 +39,12 @@ function build(root) {
   const owner = {};
   for (const [f, n] of Object.entries(nodes)) n.names.forEach(x => (owner[x] = f));
   const edges = [];
+  const linked = new Set();
   const add = (from, to, type) => {
-    if (to && to !== from && !edges.some(e => e.from === from && e.to === to))
-      edges.push({ from, to, type });
+    const key = `${from}|${to}`;
+    if (!to || to === from || linked.has(key)) return;
+    linked.add(key);
+    edges.push({ from, to, type });
   };
   const files = Object.keys(nodes);
   for (const f of files) {
@@ -52,6 +55,15 @@ function build(root) {
     if (/pr$/.test(stem(f)))
       add(f, files.find(g => stem(g) === stem(f).replace(/pr$/, 'pm')), 'pairs');
   }
+  // Optional .siebel/manifest.csv rows: ObjectName,FileOrClass,FileOrClass...
+  const csv = path.join(root, '.siebel', 'manifest.csv');
+  if (fs.existsSync(csv))
+    for (const row of fs.readFileSync(csv, 'utf8').split(/\r?\n/)) {
+      const found = row.split(',').slice(1)
+        .map(c => files.find(g => stem(g) === stem(c.trim()))).filter(Boolean);
+      const pm = found.find(g => stem(g).endsWith('pm'));
+      found.forEach(g => add(g, pm, 'manifest'));
+    }
   return { nodes, edges };
 }
 
